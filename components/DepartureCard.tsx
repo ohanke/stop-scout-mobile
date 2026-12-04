@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { formatDepartureClockTime } from '../src/domain/entities/Departure';
 import { RouteNumber } from '../src/domain/value-objects/RouteNumber';
 import { DelayHighlight } from './DelayHighlight';
 
@@ -7,6 +8,7 @@ export interface DepartureCardProps {
   routeId: number | string;
   headsign: string;
   theoreticalTime: string;
+  estimatedTime?: string;
   delayInSeconds: number | null | undefined;
 }
 
@@ -14,9 +16,18 @@ export function DepartureCard({
   routeId,
   headsign,
   theoreticalTime,
+  estimatedTime,
   delayInSeconds,
 }: DepartureCardProps) {
   const routeNumber = new RouteNumber(routeId);
+  const formattedTheoreticalTime = formatDepartureClockTime(theoreticalTime);
+  const formattedEstimatedTime = estimatedTime
+    ? formatDepartureClockTime(estimatedTime)
+    : undefined;
+
+  const shouldShowEstimatedTime =
+    Boolean(formattedEstimatedTime) &&
+    formattedEstimatedTime !== formattedTheoreticalTime;
 
   return (
     <View style={styles.cardContainer}>
@@ -29,7 +40,8 @@ export function DepartureCard({
           {headsign || 'Brak kierunku'}
         </Text>
         <Text style={styles.theoreticalTimeText}>
-          Planowo: {theoreticalTime || '--:--'}
+          Planowo: {formattedTheoreticalTime}
+          {shouldShowEstimatedTime ? ` • Odjazd: ${formattedEstimatedTime}` : ''}
         </Text>
       </View>
 

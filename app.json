@@ -1,16 +1,22 @@
 {
   "expo": {
-    "name": "stop-scout-mobile",
+    "name": "Stop Scout",
     "slug": "stop-scout-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "stopscoutmobile",
+    "scheme": "stopscout",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "pl.edu.pg.stopscout"
     },
     "android": {
+      "package": "pl.edu.pg.stopscout",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -36,7 +42,9 @@
       ],
       "expo-font",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-sqlite",
+      "expo-location"
     ],
     "experiments": {
       "typedRoutes": true

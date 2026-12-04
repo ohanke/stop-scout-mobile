@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import { DepartureDelay } from '../src/domain/value-objects/DepartureDelay';
 
@@ -8,7 +8,7 @@ export interface DelayHighlightProps {
 
 export function DelayHighlight({ delayInSeconds }: DelayHighlightProps) {
   const departureDelay = new DepartureDelay(delayInSeconds);
-  const opacityAnimation = useRef(new Animated.Value(1)).current;
+  const [opacityAnimation] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
     if (departureDelay.shouldAnimate) {

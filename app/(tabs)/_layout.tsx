@@ -1,13 +1,15 @@
 import { SymbolView } from 'expo-symbols';
 import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { useStore } from '../../src/store/useStore';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const logout = useStore((state) => state.logout);
 
   return (
     <Tabs
@@ -16,7 +18,39 @@ export default function TabLayout() {
         // Disable the static render of the header on web
         // to prevent a hydration error in React Navigation v6.
         headerShown: useClientOnlyValue(false, true),
-      }}>
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 12 }}>
+            <Pressable
+              onPress={logout}
+              style={{
+                marginRight: 12,
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                borderRadius: 6,
+                backgroundColor: '#FEE2E2',
+              }}
+            >
+              <Text style={{ color: '#B91C1C', fontSize: 12, fontWeight: '700' }}>
+                Wyloguj
+              </Text>
+            </Pressable>
+
+            <Link href="/modal" asChild>
+              <Pressable>
+                {({ pressed }) => (
+                  <SymbolView
+                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
+                    size={24}
+                    tintColor={Colors[colorScheme].text}
+                    style={{ opacity: pressed ? 0.5 : 1 }}
+                  />
+                )}
+              </Pressable>
+            </Link>
+          </View>
+        ),
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
@@ -32,32 +66,35 @@ export default function TabLayout() {
               size={28}
             />
           ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
         }}
       />
       <Tabs.Screen
         name="two"
         options={{
-          title: 'Tab Two',
+          title: 'Mapa',
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
+                ios: 'map.fill',
+                android: 'map',
+                web: 'map',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="favorites"
+        options={{
+          title: 'Ulubione',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'star.fill',
+                android: 'star',
+                web: 'star',
               }}
               tintColor={color}
               size={28}
